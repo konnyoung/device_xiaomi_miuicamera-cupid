@@ -18,3 +18,7 @@ allow platform_app app_data_file:file execute;
 get_prop(platform_app, vendor_camera_sensor_prop)
 get_prop(platform_app, vendor_display_prop)
 get_prop(platform_app, vendor_panel_info_prop)
+
+# FastRPC sets inotify watches on the DSP library paths, harmless
+dontaudit platform_app adsprpcd_file:dir watch;
+dontaudit platform_app vendor_file:dir watch;
